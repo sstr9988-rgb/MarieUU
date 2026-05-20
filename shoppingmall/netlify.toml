@@ -1,0 +1,15 @@
+[build]
+  command = ""
+  publish = "."
+  base = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+
+# Firebase 설정 값은 js/firebase-config.js에 입력하거나,
+# 운영 환경에서는 배포 파이프라인에서 별도 주입 방식으로 관리하세요.

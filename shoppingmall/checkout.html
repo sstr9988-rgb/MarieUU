@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주문서 작성 - MarieU</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html"><strong>MarieU</strong><span>비회원 주문형 쇼핑몰</span></a>
+      <nav class="nav">
+        <a href="index.html">상품</a>
+        <a href="cart.html">장바구니 <span class="cart-badge" id="cartBadge">0</span></a>
+        <a href="admin.html">관리자</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="page-title">
+      <h1>주문서 작성</h1>
+      <p>결제 전 주문을 저장합니다. 첫 버전은 무통장입금 또는 상담 후 결제 흐름입니다.</p>
+    </div>
+    <div class="checkout-layout">
+      <form class="panel" id="checkoutForm">
+        <fieldset>
+          <legend>주문자 정보</legend>
+          <label>이름 *<input id="customerName" name="customerName" required autocomplete="name"></label>
+          <label>연락처 *<input id="phone" name="phone" required autocomplete="tel" placeholder="010-0000-0000"></label>
+          <label>주소 *<input id="address" name="address" required autocomplete="street-address"></label>
+          <label>배송 요청사항<textarea id="memo" name="memo" rows="4"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>동의</legend>
+          <label class="check"><input id="privacyAgree" type="checkbox" required> 주문 처리를 위한 개인정보 수집에 동의합니다. *</label>
+        </fieldset>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">주문 저장</button>
+          <a class="btn btn-secondary" href="cart.html">취소</a>
+        </div>
+      </form>
+
+      <aside class="summary-card">
+        <h2>주문 상품</h2>
+        <div class="order-items" id="orderItems"></div>
+        <div class="summary-row total"><span>총 금액</span><strong id="total">0원</strong></div>
+        <p class="notice">주문 저장 후 관리자가 주문 목록에서 상태를 변경할 수 있습니다.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

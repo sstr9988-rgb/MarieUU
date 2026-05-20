@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관리자 - MarieU</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html"><strong>MarieU</strong><span>비회원 주문형 쇼핑몰</span></a>
+      <nav class="nav">
+        <a href="index.html">상품</a>
+        <a href="cart.html">장바구니 <span class="cart-badge" id="cartBadge">0</span></a>
+        <a href="admin.html" class="active">관리자</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="page-title">
+      <h1>관리자</h1>
+      <p>상품 등록, 수정, 삭제와 주문 목록 확인 및 주문상태 변경을 처리합니다.</p>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" type="button" data-tab="products">상품 관리</button>
+      <button class="tab-btn" type="button" data-tab="orders">주문 관리</button>
+    </div>
+
+    <section class="tab-content active" id="productsTab">
+      <div class="admin-layout">
+        <form class="panel" id="productForm">
+          <h2 id="productFormTitle">상품 등록</h2>
+          <input type="hidden" id="editingProductId">
+          <label>상품명 *<input id="productName" required></label>
+          <label>카테고리 *
+            <select id="productCategory" required>
+              <option value="">선택</option>
+              <option value="consulting">상담</option>
+              <option value="package">패키지</option>
+              <option value="goods">상품</option>
+            </select>
+          </label>
+          <label>가격 *<input id="productPrice" type="number" min="0" required></label>
+          <label>할인가<input id="discountPrice" type="number" min="0"></label>
+          <label>재고<input id="stock" type="number" min="0" value="999"></label>
+          <label>상태
+            <select id="status">
+              <option value="active">판매중</option>
+              <option value="hidden">숨김</option>
+              <option value="soldout">품절</option>
+            </select>
+          </label>
+          <label>이미지 URL<input id="imageUrl" placeholder="https://..."></label>
+          <label>상품 설명 *<textarea id="description" rows="4" required></textarea></label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">저장</button>
+            <button class="btn btn-secondary" id="cancelEditBtn" type="button">초기화</button>
+          </div>
+        </form>
+
+        <section class="panel">
+          <h2>등록된 상품</h2>
+          <div class="list" id="productsList"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tab-content" id="ordersTab">
+      <section class="panel">
+        <h2>주문 목록</h2>
+        <div class="table-wrap">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>주문번호</th>
+                <th>고객명</th>
+                <th>연락처</th>
+                <th>상품</th>
+                <th>금액</th>
+                <th>결제</th>
+                <th>주문상태</th>
+                <th>일시</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="ordersList"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="닫기">&times;</button>
+      <div id="orderModalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

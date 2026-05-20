@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarieU 쇼핑몰 MVP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">
+        <strong>MarieU</strong>
+        <span>비회원 주문형 쇼핑몰</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="active">상품</a>
+        <a href="cart.html">장바구니 <span class="cart-badge" id="cartBadge">0</span></a>
+        <a href="admin.html">관리자</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="image/main image.png" alt="MarieU 메인 이미지">
+      <div class="hero-copy">
+        <p>Shopping Mall MVP</p>
+        <h1>상품 등록부터 비회원 주문 저장까지</h1>
+        <span>처음 버전은 회원가입 없이 이름, 연락처, 주소, 상품, 수량, 주문상태만 저장합니다.</span>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">상품 보기</a>
+          <a class="btn btn-outline-light" href="cart.html">장바구니 확인</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="products">
+      <div class="section-title">
+        <p>Products</p>
+        <h2>상품 목록</h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-category="all">전체</button>
+        <button class="filter-btn" data-category="consulting">상담</button>
+        <button class="filter-btn" data-category="package">패키지</button>
+        <button class="filter-btn" data-category="goods">상품</button>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="loading">상품을 불러오는 중입니다.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>MarieU</h3>
+        <p>Firestore 기반 쇼핑몰 MVP</p>
+      </div>
+      <div>
+        <h3>문의</h3>
+        <p><a href="tel:051-0000-0000">051-0000-0000</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="닫기">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

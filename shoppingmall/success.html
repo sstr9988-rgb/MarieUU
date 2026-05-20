@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주문 완료 - MarieU</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html"><strong>MarieU</strong><span>비회원 주문형 쇼핑몰</span></a>
+      <nav class="nav">
+        <a href="index.html">상품</a>
+        <a href="cart.html">장바구니 <span class="cart-badge" id="cartBadge">0</span></a>
+        <a href="admin.html">관리자</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page narrow">
+    <section class="success-card">
+      <div class="success-icon">✓</div>
+      <h1>주문이 저장되었습니다</h1>
+      <p>관리자가 확인 후 입력하신 연락처로 안내드립니다.</p>
+      <div class="order-info">
+        <div class="summary-row"><span>주문번호</span><strong id="orderId">-</strong></div>
+        <div class="summary-row"><span>주문일시</span><strong id="orderDate">-</strong></div>
+        <div class="summary-row"><span>주문금액</span><strong id="orderAmount">-</strong></div>
+        <div class="summary-row"><span>주문상태</span><strong id="orderStatus">주문접수</strong></div>
+      </div>
+      <a class="btn btn-primary btn-full" href="index.html">상품 목록으로</a>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/success.js"></script>
+</body>
+</html>
